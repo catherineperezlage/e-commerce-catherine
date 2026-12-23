@@ -1,0 +1,350 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body.page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #1a1a2e;
+    padding: 0 24px;
+    height: 160px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.navbar-logo img {
+    height: 200px;
+    width: auto;
+    display: block;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.navbar-links {
+    display: flex;
+    list-style: none;
+    gap: 8px;
+}
+
+.navbar-links a {
+    color: #e0e0e0;
+    text-decoration: none;
+    font-size: 1rem;
+    padding: 10px 16px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar-links a:hover {
+    background-color: #16213e;
+    color: #ffffff;
+}
+
+.navbar-links a.active {
+    background-color: #0f3460;
+    color: #ffffff;
+}
+
+.navbar-cart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #e0e0e0;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar-cart:hover {
+    background-color: #16213e;
+    color: #ffffff;
+}
+
+.navbar-cart svg {
+    display: block;
+}
+
+.navbar-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.navbar-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: #ffffff;
+    margin: 5px 0;
+    transition: 0.3s;
+}
+
+.layout {
+    display: flex;
+    flex: 1;
+    width: 100%;
+    align-items: stretch;
+}
+
+.sidebar {
+    width: 300px;
+    background-color: #1a1a2e;
+    color: #e0e0e0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    border-right: 1px solid #2a2a45;
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    overflow-y: auto;
+}
+
+.sidebar-list {
+    list-style: none;
+    flex: 1;
+}
+
+.sidebar-item {
+    border-bottom: 1px solid #2a2a45;
+    margin: 0 0 10px 0;
+}
+
+.sidebar-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.sidebar-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    cursor: pointer;
+    color: #e0e0e0;
+    font-size: 1.2rem;
+    padding: 22px 24px;
+    width: 100%;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-toggle::-webkit-details-marker {
+    display: none;
+}
+
+.sidebar-toggle:hover {
+    background-color: #16213e;
+    color: #ffffff;
+}
+
+.sidebar-item[open] .sidebar-toggle {
+    background-color: #0f3460;
+    color: #ffffff;
+}
+
+.arrow {
+    font-size: 1.3rem;
+    transition: transform 0.2s ease;
+}
+
+.sidebar-item[open] .arrow {
+    transform: rotate(180deg);
+}
+
+.sidebar-submenu {
+    list-style: none;
+    background-color: #141428;
+    padding: 8px 0 12px 0;
+}
+
+.sidebar-submenu a {
+    display: block;
+    color: #b0b0b0;
+    text-decoration: none;
+    font-size: 1.05rem;
+    padding: 12px 20px 12px 42px;
+    border-radius: 6px;
+    margin: 4px 12px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-submenu a:hover {
+    background-color: #16213e;
+    color: #ffffff;
+}
+
+.main-content {
+    flex: 1;
+    padding: 24px;
+    background-color: #ffffff;
+}
+
+.footer {
+    background-color: #1a1a2e;
+    color: #e0e0e0;
+    padding: 48px 24px 24px;
+    margin-top: 0;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 32px;
+    max-width: 1200px;
+    margin: 0 auto 32px;
+}
+
+.footer-brand {
+    max-width: 300px;
+}
+
+.footer-logo {
+    height: 70px;
+    width: auto;
+    display: block;
+    margin-bottom: 16px;
+}
+
+.footer-brand p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #b0b0b0;
+}
+
+.footer-links h4,
+.footer-contact h4 {
+    color: #ffffff;
+    font-size: 1rem;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+}
+
+.footer-links ul {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 4px;
+}
+
+.footer-links a {
+    display: block;
+    color: #e0e0e0;
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 10px 16px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.footer-links a:hover {
+    background-color: #16213e;
+    color: #ffffff;
+}
+
+.footer-contact p {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+    color: #b0b0b0;
+}
+
+.footer-bottom {
+    border-top: 1px solid #2a2a45;
+    padding-top: 24px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #8a8a9e;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+    .navbar-toggle {
+        display: block;
+    }
+
+    .navbar-right {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 160px;
+        left: 0;
+        right: 0;
+        background-color: #1a1a2e;
+        padding: 12px 24px;
+        gap: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .navbar-right.open {
+        display: flex;
+    }
+
+    .navbar-links {
+        flex-direction: column;
+        width: 100%;
+        gap: 4px;
+    }
+
+    .navbar-links a {
+        display: block;
+        padding: 12px 14px;
+    }
+
+    .navbar-cart {
+        align-self: flex-start;
+        padding: 12px 14px;
+    }
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        align-self: stretch;
+        min-height: auto;
+        border-right: none;
+        border-bottom: 1px solid #2a2a45;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .footer {
+        margin-top: 0;
+    }
+}
